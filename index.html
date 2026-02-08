@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Abisola 💙</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f4c81, #5dade2);
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    /* PASSWORD OVERLAY */
+    #lockScreen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #0f4c81, #1f6fb2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+    .lockBox {
+      background: rgba(255,255,255,0.15);
+      padding: 40px 30px;
+      border-radius: 24px;
+      backdrop-filter: blur(14px);
+      max-width: 320px;
+      width: 100%;
+    }
+    .lockBox h2 { margin-bottom: 10px; }
+    .lockBox input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 20px;
+      border: none;
+      margin: 15px 0;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    header {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.55));
+    }
+    h1 { font-size: 3rem; margin-bottom: 10px; }
+    h2 { font-weight: 300; margin-bottom: 20px; }
+
+    .heart { font-size: 4rem; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%{transform:scale(1);}50%{transform:scale(1.2);}100%{transform:scale(1);} }
+
+    section {
+      padding: 60px 20px;
+      background: rgba(255,255,255,0.12);
+      margin: 20px;
+      border-radius: 24px;
+      backdrop-filter: blur(12px);
+    }
+
+    #countdown {
+      margin: 15px 0;
+      font-size: 1.1rem;
+      background: rgba(255,255,255,0.25);
+      padding: 14px 28px;
+      border-radius: 40px;
+    }
+
+    button {
+      background: #ffffff;
+      color: #0f4c81;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin: 5px;
+    }
+    button:hover { background:#0f4c81; color:#fff; }
+
+    .message { max-width: 720px; margin:auto; font-size:1.15rem; line-height:1.8; }
+
+    .slider { position:relative; max-width:800px; margin:30px auto; }
+    .slide { display:none; }
+    .slide img { width:100%; border-radius:20px; }
+
+    .letter { background: rgba(255,255,255,0.25); padding:30px; border-radius:20px; font-style:italic; }
+    .locked { filter: blur(6px); }
+
+    .sparkle {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: float 6s linear infinite;
+    }
+    @keyframes float { from { transform: translateY(100vh); } to { transform: translateY(-10vh); } }
+
+    @media(max-width:600px){ h1{font-size:2.3rem;} section{margin:10px;} }
+  </style>
+</head>
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div id="lockScreen">
+  <div class="lockBox">
+    <h2>💙 Private Surprise</h2>
+    <p>Enter the password to continue<br><small style="opacity:0.85;">Hint: our anniversary 💙</small></p>
+    <input type="password" id="passwordInput" placeholder="Password" />
+    <button onclick="checkPassword()">Unlock 💌</button>
+    <p id="error" style="color:#ffdede; display:none;">Wrong password 💔</p>
+    <p id="hint2" style="display:none; opacity:0.85; margin-top:10px;">Second hint: the date we became us 💙</p>
+  </div>
+</div>
+
+<audio id="bg-music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<header>
+  <h1>Happy Birthday, Arike 💙</h1>
+  <h2>You are my favorite person in the world</h2>
+  <div id="countdown"></div>
+  <div class="heart">💙</div>
+  <button onclick="startExperience()">Open My Heart</button>
+  <button onclick="toggleMusic()">Play / Pause Music 🎶</button>
+</header>
+
+<section id="message">
+  <div class="message">
+    Today isn’t just your birthday Big baby — it’s a celebration of the most beautiful soul I know.
+    You make my life softer, brighter, and full of meaning. Loving you is my greatest joy.
+    <br /><br /><strong>I love you endlessly, Arike 💙</strong>
+  </div>
+</section>
+
+<section>
+  <h2>Our Memories 📸</h2>
+  <div class="slider">
+    <div class="slide"><img src="IMG/DOLLY1.jpg" alt="IMG"></div>
+    <div class="slide"><img src="IMG/DOLLY2.jpg" alt="IMG"></div>
+    <div class="slide"><img src="IMG/DOLLY3.jpg" alt="IMG"></div>
+    <div class="slide"><img src="IMG/DOLL4.jpg" alt="IMG"></div>
+    <div class="slide"><img src="IMG/DOLLY 5.jpg" alt="IMG"></div>
+    <div class="slide"><img src="IMG/DOLLY6.jpg" alt="IMG"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Love Letters 💌</h2>
+  <div id="lockedLetter" class="letter locked">
+    My dearest Abisola, my heart chose you long before my mind understood why.
+    You are my calm, my happiness, and my forever.
+     I don't Usually say this but there's a speacial ease i feel when i think about you,
+     it’s subtle yet meaniful.  HAPPY BIRTHDAY My Love
+  </div><br />
+  <button onclick="unlockLetter()">Unlock Love Letter 🔓</button>
+</section>
+
+<footer>Made with 💙 just for you<br/>Forever Yours Dee</footer>
+
+<script>
+  const PASSWORD = '14OCTOBER';
+  let attempts = 0;
+
+  function checkPassword() {
+    const input = document.getElementById('passwordInput').value;
+    if (input === PASSWORD) {
+      document.getElementById('lockScreen').style.display = 'none';
+    } else {
+      attempts++;
+      document.getElementById('error').style.display = 'block';
+      if (attempts >= 2) {
+        document.getElementById('hint2').style.display = 'block';
+      }
+    }
+  }
+
+  const music = document.getElementById('bg-music');
+  function startExperience(){ music.volume=0.5; music.play(); document.getElementById('message').scrollIntoView({behavior:'smooth'}); }
+  function toggleMusic(){ music.paused ? music.play() : music.pause(); }
+
+  const birthday = new Date('2026-02-14T00:00:00');
+  const cd = document.getElementById('countdown');
+  function updateCountdown(){
+    const diff = birthday - new Date();
+    if(diff<=0){ cd.innerHTML='🎉 Happy Birthday Arike 🎂💙'; launchFireworks(); return; }
+    const d=Math.floor(diff/86400000),h=Math.floor(diff/3600000)%24,m=Math.floor(diff/60000)%60,s=Math.floor(diff/1000)%60;
+    cd.innerHTML=`⏳ ${d}d ${h}h ${m}m ${s}s until your special day`;
+  }
+  setInterval(updateCountdown,1000); updateCountdown();
+
+  let index=0; const slides=document.getElementsByClassName('slide');
+  function showSlides(){ for(let s of slides){s.style.display='none';} index=(index+1)%slides.length; slides[index].style.display='block'; }
+  setInterval(showSlides,3000); showSlides();
+
+  function unlockLetter(){ document.getElementById('lockedLetter').classList.remove('locked'); }
+
+  for(let i=0;i<40;i++){ const sp=document.createElement('div'); sp.className='sparkle'; sp.style.left=Math.random()*100+'vw'; sp.style.animationDuration=4+Math.random()*4+'s'; document.body.appendChild(sp); }
+
+  function launchFireworks(){ alert('🎆🎆 HAPPY BIRTHDAY ARIKE 🎆🎆'); }
+</script>
+</body>
+</html>
